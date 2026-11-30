@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://techni-sols.fr/sitemap.xml
