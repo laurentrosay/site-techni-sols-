@@ -1,7 +1,65 @@
 
 <!DOCTYPE html>
 <html lang="fr">
-<head>
+<head><script>
+document.addEventListener("DOMContentLoaded", function () {
+  function analytics() {
+    if (window.analyticsLoaded) return;
+    window.analyticsLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){dataLayer.push(arguments);};
+    gtag("js", new Date());
+    gtag("config", "G-QY7CFXY5HB", {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-QY7CFXY5HB";
+    document.head.appendChild(s);
+  }
+
+  var b = document.createElement("div");
+  b.style.cssText = "position:fixed;bottom:0;left:0;right:0;background:#faf8f4;color:#514338;padding:18px;box-shadow:0 -2px 12px #0002;z-index:99999;text-align:center;font-size:14px;";
+  b.innerHTML = '<strong>Respect de votre vie privée</strong><p>Nous utilisons Google Analytics pour mesurer la fréquentation de notre site, uniquement avec votre accord.</p>';
+
+  function choix(valeur) {
+    localStorage.setItem("ts_consent", valeur);
+    localStorage.setItem("ts_date", Date.now());
+    b.hidden = true;
+    if (valeur === "oui") analytics();
+    else if (window.analyticsLoaded) {
+      window["ga-disable-G-QY7CFXY5HB"] = true;
+      location.reload();
+    }
+  }
+
+  ["Accepter", "Refuser"].forEach(function(texte) {
+    var bouton = document.createElement("button");
+    bouton.textContent = texte;
+    bouton.style.cssText = "background:#8c7057;color:white;border:0;border-radius:6px;padding:12px 20px;margin:5px;cursor:pointer;";
+    bouton.onclick = function() {
+      choix(texte === "Accepter" ? "oui" : "non");
+    };
+    b.appendChild(bouton);
+  });
+
+  document.body.appendChild(b);
+
+  var preference = localStorage.getItem("ts_consent");
+  var date = Number(localStorage.getItem("ts_date"));
+  if (Date.now() - date < 15552000000 && preference) {
+    b.hidden = true;
+    if (preference === "oui") analytics();
+  }
+
+  var lien = document.createElement("button");
+  lien.textContent = "Préférences cookies";
+  lien.style.cssText = "display:block;margin:12px auto;background:transparent;border:0;color:#8c7057;text-decoration:underline;cursor:pointer;";
+  lien.onclick = function(){b.hidden = false;};
+  document.body.appendChild(lien);
+});
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index,follow">
